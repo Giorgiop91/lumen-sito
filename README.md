@@ -1,6 +1,6 @@
-# Sito Lumen
+# Sito Regeneris
 
-Pagina iniziale del poliambulatorio Lumen, Via Merulana 198, Roma. HTML, CSS e JavaScript semplici: non serve compilare nulla.
+Pagina iniziale del poliambulatorio Regeneris, Via Merulana 198, Roma. HTML, CSS e JavaScript semplici: non serve compilare nulla.
 
 - `index.html`: testi e sezioni
 - `css/style.css`: colori e misure in cima, in `:root`
@@ -10,7 +10,7 @@ Pagina iniziale del poliambulatorio Lumen, Via Merulana 198, Roma. HTML, CSS e J
 ## Prima di andare online
 
 - Compilare `js/config.js` e i dati tra parentesi quadre in `index.html`
-- Sostituire le foto con quelle della clinica. Quelle attuali arrivano da Pexels (licenza Pexels) e mostrano persone che non lavorano in Lumen
+- Foto e video sono di stock (Pexels, licenza Pexels) e si caricano dai loro server: copiarli nel progetto, così i dati di chi visita non passano da Pexels
 - Aggiungere le pagine Privacy e Cookie
 - Far approvare i testi al direttore sanitario
 - Togliere `<meta name="robots" content="noindex">`
