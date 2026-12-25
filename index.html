@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumen, poliambulatorio e fisioterapia in Via Merulana, Roma</title>
+<meta name="description" content="Visite specialistiche, diagnostica e fisioterapia in Via Merulana 198, Roma.">
+<meta name="theme-color" content="#0E1626">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testa">
+  <div class="w">
+    <a class="logo" href="#" aria-label="Lumen, inizio pagina"><i></i>Lumen</a>
+    <nav class="voci" aria-label="Menu principale">
+      <a href="#percorsi">Percorsi</a>
+      <a href="#tutor">Medico tutor</a>
+      <a href="#fisioterapia">Fisioterapia</a>
+      <a href="#sede">Dove siamo</a>
+    </nav>
+    <div style="display:flex;gap:10px">
+      <button class="btn" type="button" data-prenota>Prenota</button>
+      <button class="apri" type="button" aria-label="Apri il menu" aria-expanded="false"><svg width="20" height="12" viewBox="0 0 20 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1h18M1 11h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="riga"><span class="logo"><i></i>Lumen</span><button class="apri" type="button" aria-label="Chiudi il menu"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+  <nav aria-label="Menu telefono">
+    <a href="#percorsi">Percorsi</a>
+    <a href="#tutor">Medico tutor</a>
+    <a href="#fisioterapia">Fisioterapia</a>
+    <a href="#sede">Dove siamo</a>
+  </nav>
+</div>
+
+<main id="contenuto">
+
+<section class="apertura">
+  <div class="foto"><img data-foto src="https://images.pexels.com/photos/20860624/pexels-photo-20860624.jpeg?auto=compress&cs=tinysrgb&w=1900" alt="Un fisioterapista guida un paziente in un esercizio a terra" fetchpriority="high"></div>
+  <div class="w">
+    <h1 class="t1"><span>Medici e fisioterapisti.</span><br><span>Un’unica squadra.</span></h1>
+    <p>Visite, esami e riabilitazione nello stesso centro, in Via Merulana a Roma.</p>
+    <form class="barra" id="barra">
+      <label>Di cosa hai bisogno?<select name="servizio"><option>Non so, aiutatemi</option><option>Fisioterapia</option><option>Visita specialistica</option><option>Esame diagnostico</option><option>Medicina estetica</option><option>Percorso Rachide</option><option>Percorso Sport e Performance</option><option>Percorso Donna 360°</option><option>Percorso Metabolico e Longevity</option><option>Executive Check-up</option></select></label>
+      <label>Prima volta da noi?<select name="paziente"><option>Sì, prima volta</option><option>No, sono già paziente</option></select></label>
+      <label>Quando preferisci?<select name="quando"><option>Prima data libera</option><option>Mattina</option><option>Pomeriggio</option><option>Sera</option></select></label>
+      <button class="btn" type="submit">Prenota</button>
+    </form>
+  </div>
+</section>
+
+<section class="manifesto sopra">
+  <div class="w">
+    <h2 class="frase" data-parole>Lo stesso dolore può riguardare più specialisti. In Lumen medici e fisioterapisti guardano il tuo caso insieme.</h2>
+    <div class="insieme">
+      <div class="foto"><img data-foto data-parallasse loading="lazy" src="https://images.pexels.com/photos/20860576/pexels-photo-20860576.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Valutazione della spalla di un paziente"></div>
+      <ul class="punti">
+        <li><h3>Una sola cartella</h3><p>Chi ti visita e chi ti tratta leggono le stesse informazioni. Non devi raccontare tutto da capo.</p></li>
+        <li><h3>Un piano scritto</h3><p>Sai che cosa si fa, in quale ordine e quando si controlla il risultato.</p></li>
+        <li><h3>Una persona di riferimento</h3><p>Nei percorsi un medico tutor tiene insieme visite, esami e terapie.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="percorsi" id="percorsi">
+  <div class="w capo">
+    <h2 class="t2" data-sale>Cinque percorsi,<br><em>uno per ogni motivo.</em></h2>
+    <div class="frecce">
+      <button type="button" aria-label="Percorso precedente" data-dir="-1"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8H1M8 1L1 8l7 7"/></svg></button>
+      <button type="button" aria-label="Percorso successivo" data-dir="1"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h18M12 1l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="nastro" tabindex="0" aria-label="Elenco dei percorsi">
+    <a class="carta ph" href="#" data-prenota="Percorso Rachide"><img data-foto loading="lazy" src="https://images.pexels.com/photos/20860598/pexels-photo-20860598.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><div><h3>Rachide</h3><p>Mal di schiena, cervicale, postura. Visita, esami se servono, fisioterapia.</p><b>Prenota</b></div></a>
+    <a class="carta luce" href="#" data-prenota="Percorso Donna 360°"><i class="disco" style="background:#FFD48A"></i><div><h3>Donna 360°</h3><p>Ginecologia e prevenzione, nelle diverse età della vita.</p><b>Prenota</b></div></a>
+    <a class="carta ph" href="#" data-prenota="Percorso Sport e Performance"><img data-foto loading="lazy" src="https://images.pexels.com/photos/20860622/pexels-photo-20860622.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><div><h3>Sport e Performance</h3><p>Infortuni, ritorno all’attività e valutazione, a ogni livello.</p><b>Prenota</b></div></a>
+    <a class="carta chiara" href="#" data-prenota="Percorso Metabolico e Longevity"><i class="disco" style="background:#EEF1F6"></i><div><h3>Metabolico e Longevity</h3><p>Peso, metabolismo e prevenzione, con controlli ripetuti nel tempo.</p><b>Prenota</b></div></a>
+    <a class="carta" href="#" data-prenota="Executive Check-up"><i class="disco" style="background:#2B3B5C"></i><div><h3>Executive Check-up</h3><p>Visite ed esami programmati insieme, per fare il punto sulla tua salute.</p><b>Prenota</b></div></a>
+  </div>
+</section>
+
+<section class="tutor" id="tutor">
+  <div class="w due">
+    <div class="fermo">
+      <h2 class="t2" data-sale>Un medico tutor,<br><em>dall’inizio alla fine.</em></h2>
+      <p>Coordina gli specialisti, legge gli esami e tiene aggiornato il piano di cura.</p>
+    </div>
+    <div class="passi"><span class="filo" aria-hidden="true"><i></i></span>
+    <ol>
+      <li><h3>Valutazione</h3><p>Prima visita ed eventuali esami. Il tutor raccoglie la tua storia clinica.</p></li>
+      <li><h3>Cura</h3><p>Terapie, fisioterapia o trattamenti indicati nel piano.</p></li>
+      <li><h3>Controllo</h3><p>Si verifica come sta andando e, se serve, si corregge il piano.</p></li>
+      <li><h3>Rivalutazione</h3><p>Si ripetono le misure iniziali e si decide insieme come proseguire.</p></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="seduta" id="fisioterapia">
+  <div class="w due">
+    <div class="foto"><img data-foto data-parallasse loading="lazy" src="https://images.pexels.com/photos/20860607/pexels-photo-20860607.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mani di un fisioterapista sul ginocchio di un paziente"></div>
+    <div>
+      <h2 class="t2" data-sale>La prima seduta<br><em>di fisioterapia.</em></h2>
+      <div class="apri-chiudi">
+        <details open><summary>Si parla del problema</summary><p>Da quanto tempo c’è, che cosa lo peggiora, che cosa vorresti tornare a fare. Porta referti ed esami recenti.</p></details>
+        <details><summary>Si valuta il movimento</summary><p>Mobilità, forza e gesti che ti danno fastidio. Meglio venire con abiti comodi.</p></details>
+        <details><summary>Si inizia, se è indicato</summary><p>Il fisioterapista ti spiega che cosa propone e perché, prima di cominciare.</p></details>
+        <details><summary>Si scrive il piano</summary><p>Obiettivi, sedute previste e quando rivalutare.</p></details>
+      </div>
+      <button class="btn scuro" type="button" data-prenota="Fisioterapia">Prenota fisioterapia</button>
+    </div>
+  </div>
+</section>
+
+<div class="scorre" aria-label="Prestazioni: fisioterapia, visite specialistiche, diagnostica, medicina estetica"><div aria-hidden="true"><span>Fisioterapia</span><span>Visite specialistiche</span><span>Diagnostica</span><span>Medicina estetica</span></div><div aria-hidden="true"><span>Fisioterapia</span><span>Visite specialistiche</span><span>Diagnostica</span><span>Medicina estetica</span></div></div>
+
+<section class="sede" id="sede">
+  <div class="w">
+    <h2 class="t2" data-sale>Via Merulana 198, Roma<br><em>tra Santa&nbsp;Maria&nbsp;Maggiore e&nbsp;San&nbsp;Giovanni.</em></h2>
+    <div class="dati">
+      <div><span>Orari</span><b style="font-weight:400" data-dato="orari">[GIORNI E ORARI]</b></div>
+      <div><span>Telefono</span><b style="font-weight:400" data-dato="telefono">[NUMERO]</b></div>
+      <div><span>Email</span><b style="font-weight:400" data-dato="email">[EMAIL]</b></div>
+    </div>
+    <div class="azioni">
+      <button class="btn" type="button" data-prenota>Prenota</button>
+      <a class="btn vuoto" href="https://www.google.com/maps/search/?api=1&query=Via+Merulana+198+Roma" target="_blank" rel="noopener">Apri la mappa</a>
+    </div>
+    <footer class="piede">
+      <p>Direttore sanitario: [NOME COGNOME], Ordine dei Medici di [PROVINCIA] n. [NUMERO]. Autorizzazione sanitaria n. [NUMERO] del [DATA]. [RAGIONE SOCIALE], P. IVA [NUMERO].</p>
+      <div><a href="#">Privacy</a><a href="#">Cookie</a></div>
+    </footer>
+  </div>
+</section>
+</main>
+
+<dialog id="riepilogo" aria-labelledby="rt">
+  <h2 id="rt">La tua richiesta</h2>
+  <dl></dl>
+  <p id="nota"></p>
+  <div class="azioni"><a class="btn" id="invia" target="_blank" rel="noopener">Continua su WhatsApp</a><button class="btn chiudi" type="button">Chiudi</button></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
