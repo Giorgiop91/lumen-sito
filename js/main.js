@@ -110,6 +110,7 @@
     // fascia video: si apre a tutta larghezza
     gsap.fromTo('.finestra', { clipPath: 'inset(9% 7% round 48px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.fascia', start: 'top 92%', end: 'top 12%', scrub: true } });
     gsap.from('.finestra .t1 span', { y: 70, autoAlpha: 0, stagger: .16, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.fascia', start: 'top 45%', once: true } });
+    gsap.from('.tre .carta', { y: 90, duration: 1, stagger: .1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.tre', start: 'top 88%', once: true } });
     gsap.from('.mosaico .carta', { y: 90, duration: 1, stagger: .1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.mosaico', start: 'top 88%', once: true } });
     // medico tutor
     gsap.from('.filo i', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.passi', start: 'top 62%', end: 'bottom 62%', scrub: true } });
