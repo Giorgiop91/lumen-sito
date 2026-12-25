@@ -24,18 +24,18 @@
       });
     }, { rootMargin: '200px' });
     // Apertura: più clip in fila con dissolvenza. Parte dopo il caricamento della pagina e scarica una clip alla volta.
-    // file: nome senza misura; da/a: secondi usati; x: punto centrale quando l'immagine è tagliata (telefono)
+    // file: nome senza misura; da/a: secondi usati; x: punto centrale quando l'immagine è tagliata (telefono); largo: larghezza su computer, più è grande più il soggetto va a destra
     var sequenza = [
       { id: 6294927, grande: 'hd_1366_720_25fps', piccolo: 'sd_960_506_25fps', da: 0, x: 42 },   // donna che corre
       { id: 4352136, grande: 'hd_1280_720_25fps', piccolo: 'sd_960_540_25fps', da: 0, x: 45 },   // visita dal medico
-      { id: 6111092, grande: 'hd_1280_720_25fps', piccolo: 'sd_960_540_25fps', da: 0, x: 62 },   // fisioterapia
-      { id: 8795486, grande: 'hd_1366_720_24fps', piccolo: 'sd_960_506_24fps', da: 11, x: 66 }   // coppia che corre
+      { id: 6111092, grande: 'hd_1280_720_25fps', piccolo: 'sd_960_540_25fps', da: 0, x: 62, largo: '116%' },   // fisioterapia
+      { id: 8795486, grande: 'hd_1366_720_24fps', piccolo: 'sd_960_506_24fps', da: 11, x: 66, largo: '100%' }   // coppia che corre
     ];
     var scena = $('[data-sequenza]');
     if (scena) (function () {
       var v = $$('video', scena), ora = 0, clip = 0, cambio = false, visibile = true, rotte = {}, misura = innerWidth < 981 ? 'piccolo' : 'grande';
       function carica(el, n) {
-        var c = sequenza[n]; el.dataset.n = n; el.preload = 'auto'; el.style.objectPosition = c.x + '% 12%';
+        var c = sequenza[n]; el.dataset.n = n; el.preload = 'auto'; el.style.objectPosition = c.x + '% 12%'; el.style.width = misura === 'grande' && c.largo || '';
         el.src = 'https://videos.pexels.com/video-files/' + c.id + '/' + c.id + '-' + c[misura] + '.mp4' + (c.da ? '#t=' + c.da : '');
       }
       function parti(el) { var p = el.play(); if (p) p.catch(function () {}); }
