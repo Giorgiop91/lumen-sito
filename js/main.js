@@ -23,6 +23,53 @@
         var p = v.play(); if (p) p.catch(function () {});
       });
     }, { rootMargin: '200px' });
+    // Apertura: più clip in fila con dissolvenza. Parte dopo il caricamento della pagina e scarica una clip alla volta.
+    // file: nome senza misura; da/a: secondi usati; x: punto centrale quando l'immagine è tagliata (telefono)
+    var sequenza = [
+      { id: 6294927, grande: 'hd_1366_720_25fps', piccolo: 'sd_960_506_25fps', da: 0, x: 42 },   // donna che corre
+      { id: 4352136, grande: 'hd_1280_720_25fps', piccolo: 'sd_960_540_25fps', da: 0, x: 45 },   // visita dal medico
+      { id: 6111092, grande: 'hd_1280_720_25fps', piccolo: 'sd_960_540_25fps', da: 0, x: 62 },   // fisioterapia
+      { id: 8795486, grande: 'hd_1366_720_24fps', piccolo: 'sd_960_506_24fps', da: 11, x: 66 }   // coppia che corre
+    ];
+    var scena = $('[data-sequenza]');
+    if (scena) (function () {
+      var v = $$('video', scena), ora = 0, clip = 0, cambio = false, visibile = true, rotte = {}, misura = innerWidth < 981 ? 'piccolo' : 'grande';
+      function carica(el, n) {
+        var c = sequenza[n]; el.dataset.n = n; el.preload = 'auto'; el.style.objectPosition = c.x + '% 12%';
+        el.src = 'https://videos.pexels.com/video-files/' + c.id + '/' + c.id + '-' + c[misura] + '.mp4' + (c.da ? '#t=' + c.da : '');
+      }
+      function parti(el) { var p = el.play(); if (p) p.catch(function () {}); }
+      function dopo(n) { for (var k = 1; k <= sequenza.length; k++) { var m = (n + k) % sequenza.length; if (!rotte[m]) return m; } return -1; }
+      function dissolvi() {
+        var vecchio = v[ora], nuovo = v[1 - ora]; cambio = true;
+        nuovo.addEventListener('playing', function () {
+          vecchio.classList.remove('su'); nuovo.classList.add('su', 'on');
+          setTimeout(function () { vecchio.classList.remove('on'); vecchio.pause(); ora = 1 - ora; clip = +nuovo.dataset.n; cambio = false; }, 1300);
+        }, { once: true });
+        parti(nuovo);
+      }
+      v.forEach(function (el, i) {
+        el.muted = true;
+        el.addEventListener('timeupdate', function () {
+          if (i !== ora || cambio || !el.duration) return;
+          var altro = v[1 - i], seg = dopo(clip); if (seg < 0) return;
+          if (el.currentTime - sequenza[clip].da > 2 && +altro.dataset.n !== seg) carica(altro, seg);
+          if (el.duration - el.currentTime < 1.5) dissolvi();
+        });
+        // se una clip non si carica si passa alla successiva
+        el.addEventListener('error', function () {
+          if (!el.src) return;
+          rotte[el.dataset.n] = 1; var n = dopo(+el.dataset.n); if (n < 0) return;
+          carica(el, n); if (cambio || i === ora) parti(el); if (i === ora) clip = n;
+        });
+      });
+      function avviaClip() { carica(v[0], 0); v[0].addEventListener('playing', function () { v[0].classList.add('su', 'on'); }, { once: true }); if (visibile) parti(v[0]); }
+      new IntersectionObserver(function (l) {
+        visibile = l[l.length - 1].isIntersecting; if (!v[0].src) return;
+        if (visibile) { parti(v[ora]); if (cambio) parti(v[1 - ora]); } else v.forEach(function (el) { el.pause(); });
+      }).observe(scena);
+      if (document.readyState === 'complete') avviaClip(); else addEventListener('load', avviaClip);
+    })();
     $$('[data-video]').forEach(function (v) { v.muted = true; occhio.observe(v); });
   }
 

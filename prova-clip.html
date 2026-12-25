@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>prova</title><body style="margin:0;font:13px sans-serif;display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><script>
-var ids=[6294927,4352136,7579843,8795420,8795486,6111092,8413562,8637190],fps=[25,24,30,50];
-var dim=[['hd',1280,720],['hd',1366,720],['sd',960,540],['sd',960,506],['hd',1920,1080],['hd',2048,1080],['hd',1920,1012]];
-ids.forEach(function(id){var b=document.createElement('div');b.innerHTML='<video muted playsinline loop style="width:100%;height:190px;background:#ccc"></video><p style="margin:2px"></p>';document.body.append(b);
-var v=b.firstChild,p=b.lastChild;p.textContent=id+': ';dim.forEach(function(d){fps.forEach(function(f){var u='https://videos.pexels.com/video-files/'+id+'/'+id+'-'+d[0]+'_'+d[1]+'_'+d[2]+'_'+f+'fps.mp4';
-var t=document.createElement('video');t.preload='metadata';t.muted=true;t.onloadedmetadata=function(){var n=d[1]+'x'+d[2]+'@'+f+' '+t.duration.toFixed(1)+'s; ';var s=document.createElement('span');s.textContent=n;p.append(s);fetch(u,{method:'HEAD'}).then(function(r){s.textContent=n+(r.headers.get('content-length')/1e6).toFixed(1)+'MB; '}).catch(function(){});if(!v.src){v.src=u;v.play()}t.removeAttribute('src')};t.src=u})})})
-</script>
